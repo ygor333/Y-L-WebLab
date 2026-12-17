@@ -142,18 +142,21 @@
 <!-- ===== CONTATO ===== -->
 <section id="contato">
   <div class="container">
-    <div class="head" data-aos="fade-up"><span class="eyebrow">Contato</span><h2>Fale com a gente</h2><p class="lead">Preencha o formulário e respondemos em até um dia útil.</p></div>
+    <div class="head" data-aos="fade-up"><span class="eyebrow">Contato</span><h2>Fale com a gente</h2><p class="lead">Preencha os dados e abriremos uma conversa direto no WhatsApp.</p></div>
     <div class="row g-5">
       <div class="col-lg-7" data-aos="fade-right">
-        <!-- Envio via FormSubmit para o e-mail definido em js/main.js (constante EMAIL_DESTINO) -->
+        <!-- Envio pelo WhatsApp: número definido em js/main.js (WHATSAPP) -->
+        <h3 class="h4 fw-semibold mb-1">Conte um pouco sobre seu projeto</h3>
+        <p class="small text-muted-ly mb-4">Os campos com <span class="req">*</span> são obrigatórios.</p>
         <form id="form" class="row g-3 needs-validation" novalidate>
-          <div class="col-md-6"><label class="form-label" for="nome">Nome</label><input id="nome" name="nome" class="form-control" required autocomplete="name"><div class="invalid-feedback">Informe seu nome.</div></div>
-          <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input id="email" name="email" type="email" class="form-control" required autocomplete="email"><div class="invalid-feedback">Informe um e-mail válido.</div></div>
-          <div class="col-12"><label class="form-label" for="tel">Telefone</label><input id="tel" name="telefone" type="tel" class="form-control" placeholder="(12) 00000-0000" autocomplete="tel"></div>
-          <div class="col-12"><label class="form-label" for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" class="form-control" required></textarea><div class="invalid-feedback">Escreva sua mensagem.</div></div>
-          <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="col-12"><button class="btn btn-brand px-4" type="submit" id="enviar">Enviar mensagem</button></div>
-          <div class="col-12"><div id="ok" class="alert alert-ly d-none" role="status">Obrigado! Recebemos sua mensagem e vamos responder em breve.</div><div id="erro" class="alert alert-danger d-none" role="alert">Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.</div></div>
+          <div class="col-12"><label class="form-label" for="nome">Nome completo <span class="req">*</span></label><input id="nome" class="form-control" required autocomplete="name" placeholder="Como podemos chamar você?"><div class="invalid-feedback">Informe seu nome.</div></div>
+          <div class="col-md-6"><label class="form-label" for="tel">Telefone <span class="req">*</span></label><input id="tel" type="tel" class="form-control" required autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" minlength="10"><div class="invalid-feedback">Informe um telefone com DDD.</div></div>
+          <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input id="email" type="email" class="form-control" autocomplete="email" placeholder="voce@email.com"><div class="invalid-feedback">Informe um e-mail válido.</div></div>
+          <div class="col-12"><label class="form-label" for="servico">Qual serviço procura?</label>
+            <select id="servico" class="form-select"><option value="">Selecione uma opção</option><option>Site institucional</option><option>Loja virtual (e-commerce)</option><option>Sistema web sob medida</option><option>Suporte e infraestrutura de TI</option><option>Hospedagem, domínio e e-mails</option><option>Segurança e manutenção</option><option>Outro / ainda não sei</option></select></div>
+          <div class="col-12"><label class="form-label" for="mensagem">Conte sobre o projeto <span class="req">*</span></label><textarea id="mensagem" rows="5" class="form-control" required placeholder="Qual o objetivo, o segmento da empresa, prazo desejado..."></textarea><div class="invalid-feedback">Conte um pouco sobre o que você precisa.</div></div>
+          <div class="col-12"><button class="btn btn-brand w-100 py-3" type="submit" id="enviar">Enviar pelo WhatsApp <i class="bi bi-whatsapp ms-2"></i></button></div>
+          <div class="col-12"><p class="form-note"><i class="bi bi-lock-fill me-1"></i>Ao enviar, seus dados serão usados apenas para preparar a mensagem de contato.</p></div>
         </form>
       </div>
       <div class="col-lg-5 info" data-aos="fade-left">

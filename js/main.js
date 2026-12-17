@@ -64,28 +64,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* Formulário: validação do Bootstrap + envio por e-mail (FormSubmit) */
-  const EMAIL_DESTINO = 'lylab.webdev@gmail.com';   /* EDITAR: e-mail que recebe as mensagens */
-  const form = document.getElementById('form'), ok = document.getElementById('ok'),
-        erro = document.getElementById('erro'), btn = document.getElementById('enviar');
-  form.addEventListener('submit', async e => {
+  /* Formulário: valida e abre o WhatsApp com a mensagem pronta */
+  const WHATSAPP = '5512996336729';                 /* EDITAR: 55 + DDD + número */
+  const form = document.getElementById('form');
+  form.addEventListener('submit', e => {
     e.preventDefault();
-    ok.classList.add('d-none'); erro.classList.add('d-none');
     form.classList.add('was-validated');
     if (!form.checkValidity()) return;
-    const dados = Object.fromEntries(new FormData(form));
-    if (dados._honey) return;                          /* anti-spam */
-    dados._subject = 'Novo contato pelo site L&Y Lab';
-    dados._captcha = 'false'; dados._template = 'table';
-    btn.disabled = true; btn.textContent = 'Enviando...';
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL_DESTINO, {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(dados)
-      });
-      const res = await r.json();
-      if (!r.ok || res.success === 'false') throw new Error();
-      ok.classList.remove('d-none'); form.reset(); form.classList.remove('was-validated');
-    } catch { erro.classList.remove('d-none'); }
-    btn.disabled = false; btn.textContent = 'Enviar mensagem';
+    const v = id => document.getElementById(id).value.trim();
+    const texto = [
+      'Olá, L&Y Lab! Vim pelo site e gostaria de um orçamento.', '',
+      '*Nome:* ' + v('nome'),
+      '*Telefone:* ' + v('tel'),
+      v('email') ? '*E-mail:* ' + v('email') : null,
+      v('servico') ? '*Serviço:* ' + v('servico') : null,
+      '', '*Sobre o projeto:*', v('mensagem')
+    ].filter(l => l !== null).join('\n');
+    window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    form.reset(); form.classList.remove('was-validated');
   });
 });
