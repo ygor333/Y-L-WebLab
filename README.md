@@ -1,27 +1,13 @@
-# Y&L WebLab — L&Y Lab
+# L&Y WebLab
 
-Site institucional da L&Y Lab, desenvolvido como uma vitrine digital para apresentar a empresa, seus serviços, diferenciais e canais de contato.
+Site institucional da L&Y Lab para apresentar os serviços, diferenciais, processo de trabalho e canais de contato.
 
-## 1. Visão geral
-
-O projeto é um site estático, com tema escuro e detalhes em roxo. Foi construído com:
-
-- HTML5 para a estrutura das páginas;
-- CSS3 para a identidade visual e os estilos;
-- JavaScript para interações e animações;
-- Bootstrap 5.3.3 para componentes e layout responsivo;
-- Bootstrap Icons para os ícones;
-- AOS para animações durante a rolagem;
-- Lenis para rolagem suave.
-
-**Não utiliza banco de dados nem backend.**
-
-## 2. Estrutura de pastas
+## Estrutura do projeto
 
 ```text
-Y-L-WebLab-main/
+Y-L-WebLab/
 ├── README.md
-└── ly-lab-site/
+└── site/
     ├── index.html
     ├── css/
     │   └── style.css
@@ -29,70 +15,64 @@ Y-L-WebLab-main/
         └── main.js
 ```
 
-## 3. Como executar
+O `README.md` fica na raiz do projeto. Todo o código necessário para executar o site está organizado dentro da pasta `site/`.
+
+## Como visualizar
 
 1. Extraia o arquivo ZIP.
-2. Abra a pasta `Y-L-WebLab-main/ly-lab-site/`.
-3. Abra o arquivo `index.html` em um navegador atualizado.
-4. Para testar em diferentes tamanhos de tela, utilize a visualização responsiva do navegador ou abra o site em um celular.
+2. Entre na pasta `site`.
+3. Abra `index.html` em um navegador.
+4. Para publicar, envie o conteúdo da pasta `site` para a hospedagem escolhida.
 
-Não é necessário instalar dependências ou configurar um servidor para a visualização local básica.
+O projeto é estático e não exige banco de dados ou backend para funcionar. É necessário ter internet para carregar as bibliotecas, ícones, animações e fontes externas utilizadas pelo site.
 
-## 4. Seções do site
+## Tecnologias
 
-- **Início:** apresentação da L&Y Lab e chamada para solicitar orçamento.
-- **Serviços:** criação de sites, lojas virtuais, sistemas web, suporte de TI, hospedagem e manutenção.
-- **Sobre:** apresentação institucional e informações da empresa.
-- **Diferenciais:** benefícios e características do atendimento.
-- **Processo:** etapas de trabalho, do briefing à entrega.
-- **Contato:** formulário e informações de contato.
-- **Rodapé:** navegação e links para redes sociais.
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap 5.3.3
+- Bootstrap Icons
+- AOS
+- Lenis
+- Google Fonts (Montserrat)
 
-## 5. Identidade visual
+## Como funciona o formulário de contato
 
-O projeto utiliza uma identidade tecnológica com tema escuro e roxo como cor de destaque.
+O formulário da seção **Contato** segue estas etapas:
 
-- Fundo principal: `#08080D`
-- Roxo principal: `#7C3AED`
-- Tipografia: Montserrat
-- Interface adaptável a diferentes larguras de tela.
+1. O visitante preenche nome, telefone, e-mail (opcional), serviço desejado e detalhes do projeto.
+2. Ao clicar em **Enviar pelo WhatsApp**, o navegador valida os campos obrigatórios e mostra uma revisão das informações.
+3. O visitante pode voltar e editar os dados ou clicar em **Confirmar e abrir WhatsApp**.
+4. O WhatsApp abre uma conversa com o número configurado e a mensagem já preenchida.
+5. O visitante ainda precisa conferir a conversa e tocar em **Enviar** no próprio WhatsApp.
 
-## 6. Contato e personalização
+**Importante:** o site não envia mensagens automaticamente, não armazena os dados e não possui backend. A mensagem só é enviada se o próprio visitante confirmar o envio dentro do WhatsApp.
 
-O número de WhatsApp utilizado no botão de chamada para ação é:
+## Configurações de contato
 
-**(12) 99633-6729**
+O número usado pelo formulário está no arquivo `site/js/main.js`, na constante `WHATSAPP`:
 
-O link correspondente está no arquivo `ly-lab-site/index.html`:
-
-```text
-https://wa.me/5512996336729
+```js
+const WHATSAPP = '5512996336729';
 ```
 
-Para alterar o número, atualize o endereço `wa.me` nos links de WhatsApp do HTML.
+Use o formato internacional: `55` + DDD + número, somente números.
 
-Também é possível personalizar:
+Os links diretos de WhatsApp dos botões de chamada também estão no arquivo `site/index.html`. Se alterar o número, atualize esses links para manter todos os botões apontando para o mesmo contato.
 
-- textos e títulos: `ly-lab-site/index.html`;
-- cores, espaçamentos e aparência: `ly-lab-site/css/style.css`;
-- animações e comportamentos: `ly-lab-site/js/main.js`;
-- links de Instagram, LinkedIn e GitHub: atributos `href` dos respectivos links no HTML.
+## Personalização
 
-## 7. Atenção sobre o formulário
+- **Textos, seções e links:** `site/index.html`
+- **Cores, tipografia, espaçamentos e responsividade:** `site/css/style.css`
+- **Animações, navegação e formulário:** `site/js/main.js`
+- **Redes sociais:** substitua os `href="#"` pelos endereços reais dos perfis.
 
-Na versão atual, o formulário valida os campos no navegador e exibe uma mensagem de confirmação visual. **Ele não envia os dados para a empresa, não abre uma conversa no WhatsApp e não armazena informações**, pois o projeto não possui backend ou integração de envio.
+A cor principal da identidade visual está definida pela variável `--accent` no início de `site/css/style.css`.
 
-Para receber mensagens, será necessário integrar o formulário a um serviço externo de formulários ou adaptar o JavaScript para montar uma mensagem e abrir o WhatsApp.
+## Publicação
 
-## 8. Dependência de internet
-
-O Bootstrap, Bootstrap Icons, AOS, Lenis e a fonte Montserrat são carregados por CDNs e pelo Google Fonts. Por isso, é necessária uma conexão com a internet para carregar esses recursos externos corretamente.
-
-## 9. Publicação
-
-Por ser um site estático, pode ser publicado em serviços de hospedagem de sites estáticos ou em uma hospedagem web tradicional.
-
-Envie a pasta `ly-lab-site` (ou o conteúdo dela, conforme a plataforma de hospedagem) para o diretório público do serviço. O arquivo principal é `index.html`.
+O site pode ser publicado em serviços de hospedagem de páginas estáticas, como Cloudflare Pages ou Netlify, ou em uma hospedagem tradicional. Para publicar, utilize os arquivos que estão dentro de `site/` como raiz pública do site.
 
 ---
 

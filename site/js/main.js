@@ -64,12 +64,62 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* Formulário com validação do Bootstrap (demonstração: conecte a um serviço de envio) */
-  const form = document.getElementById('form'), ok = document.getElementById('ok');
+  /* Formulário: coleta os dados, permite revisar e só então abre o WhatsApp */
+  const WHATSAPP = '5512996336729'; /* 55 + DDD + número */
+  const form = document.getElementById('form');
+  const confirmation = document.getElementById('confirmacao-contato');
+  const summary = document.getElementById('resumo-contato');
+  const editButton = document.getElementById('editar-contato');
+  const confirmButton = document.getElementById('confirmar-whatsapp');
+  let whatsappMessage = '';
+
+  const value = id => document.getElementById(id).value.trim();
+
   form.addEventListener('submit', e => {
     e.preventDefault();
     form.classList.add('was-validated');
     if (!form.checkValidity()) return;
-    ok.classList.remove('d-none'); form.reset(); form.classList.remove('was-validated');
+
+    const fields = [
+      ['Nome', value('nome')],
+      ['Telefone', value('tel')],
+      ['E-mail', value('email')],
+      ['Serviço', value('servico')],
+      ['Sobre o projeto', value('mensagem')]
+    ].filter(([, content]) => content);
+
+    whatsappMessage = [
+      'Olá, L&Y Lab! Vim pelo site e gostaria de um orçamento.',
+      '',
+      ...fields.map(([label, content]) => `*${label}:* ${content}`)
+    ].join('\\n');
+
+    summary.replaceChildren();
+    fields.forEach(([label, content]) => {
+      const line = document.createElement('p');
+      line.className = 'mb-2';
+      const strong = document.createElement('strong');
+      strong.textContent = `${label}: `;
+      const span = document.createElement('span');
+      span.textContent = content;
+      line.append(strong, span);
+      summary.appendChild(line);
+    });
+
+    form.hidden = true;
+    confirmation.hidden = false;
+    confirmation.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+
+  editButton.addEventListener('click', () => {
+    confirmation.hidden = true;
+    form.hidden = false;
+    document.getElementById('nome').focus();
+  });
+
+  confirmButton.addEventListener('click', () => {
+    if (!whatsappMessage) return;
+    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   });
 });
