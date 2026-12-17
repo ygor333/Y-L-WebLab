@@ -91,8 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
     whatsappMessage = [
       'Olá, L&Y Lab! Vim pelo site e gostaria de um orçamento.',
       '',
-      ...fields.map(([label, content]) => `*${label}:* ${content}`)
-    ].join('\\n');
+      'INFORMAÇÕES DO CONTATO',
+      ...fields.map(([label, content]) => `${label}: ${content}`)
+    ].join('\n');
 
     summary.replaceChildren();
     fields.forEach(([label, content]) => {
