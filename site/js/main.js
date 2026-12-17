@@ -40,20 +40,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const onScroll = () => header.classList.toggle('scrolled', scrollY > 20);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* Destaca no menu a seção que está visível */
+  const navLinks = [...document.querySelectorAll('#menu .nav-link')];
+  const navSections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+  const setActiveLink = id => {
+    navLinks.forEach(link => {
+      const active = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('active', active);
+      if (active) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const sectionObserver = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveLink(visible.target.id);
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.1, 0.25, 0.5] });
+    navSections.forEach(section => sectionObserver.observe(section));
+  }
+
   /* Fecha o menu mobile ao clicar em um link */
   const menu = document.getElementById('menu');
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
     bootstrap.Collapse.getInstance(menu)?.hide();
   }));
-
-  /* Contadores animados */
-  const run = el => {
-    const end = +el.dataset.count, t0 = performance.now(), d = 1400;
-    const step = t => { const p = Math.min((t - t0) / d, 1); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
-    reduce ? el.textContent = end : requestAnimationFrame(step);
-  };
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: .6 });
-  document.querySelectorAll('.counter').forEach(c => io.observe(c));
 
   /* Parallax suave dos brilhos do hero */
   const hero = document.querySelector('.hero');

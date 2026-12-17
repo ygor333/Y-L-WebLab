@@ -61,6 +61,15 @@ Use o formato internacional: `55` + DDD + número, somente números.
 
 Os links diretos de WhatsApp dos botões de chamada também estão no arquivo `site/index.html`. Se alterar o número, atualize esses links para manter todos os botões apontando para o mesmo contato.
 
+## Serviços apresentados
+
+O site apresenta criação de sites institucionais, lojas virtuais e sistemas de gerenciamento sob medida para controle interno de informações. Não são oferecidos serviços de hospedagem, suporte de TI ou infraestrutura.
+
+## Redes sociais
+
+- Instagram: https://www.instagram.com/lyl.webdev/
+- GitHub: https://github.com/ygor333/Y-L-WebLab
+
 ## Personalização
 
 - **Textos, seções e links:** `site/index.html`
