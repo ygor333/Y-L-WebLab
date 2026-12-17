@@ -145,14 +145,15 @@
     <div class="head" data-aos="fade-up"><span class="eyebrow">Contato</span><h2>Fale com a gente</h2><p class="lead">Preencha o formulário e respondemos em até um dia útil.</p></div>
     <div class="row g-5">
       <div class="col-lg-7" data-aos="fade-right">
-        <!-- EDITAR: conecte a um serviço de envio (Formspree, e-mail etc.) -->
+        <!-- Envio via FormSubmit para o e-mail definido em js/main.js (constante EMAIL_DESTINO) -->
         <form id="form" class="row g-3 needs-validation" novalidate>
-          <div class="col-md-6"><label class="form-label" for="nome">Nome</label><input id="nome" class="form-control" required autocomplete="name"><div class="invalid-feedback">Informe seu nome.</div></div>
-          <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input id="email" type="email" class="form-control" required autocomplete="email"><div class="invalid-feedback">Informe um e-mail válido.</div></div>
-          <div class="col-12"><label class="form-label" for="tel">Telefone</label><input id="tel" type="tel" class="form-control" placeholder="(12) 00000-0000" autocomplete="tel"></div>
-          <div class="col-12"><label class="form-label" for="mensagem">Mensagem</label><textarea id="mensagem" rows="5" class="form-control" required></textarea><div class="invalid-feedback">Escreva sua mensagem.</div></div>
-          <div class="col-12"><button class="btn btn-brand px-4" type="submit">Enviar mensagem</button></div>
-          <div class="col-12"><div id="ok" class="alert alert-ly d-none" role="status">Obrigado! Recebemos sua mensagem e vamos responder em breve.</div></div>
+          <div class="col-md-6"><label class="form-label" for="nome">Nome</label><input id="nome" name="nome" class="form-control" required autocomplete="name"><div class="invalid-feedback">Informe seu nome.</div></div>
+          <div class="col-md-6"><label class="form-label" for="email">E-mail</label><input id="email" name="email" type="email" class="form-control" required autocomplete="email"><div class="invalid-feedback">Informe um e-mail válido.</div></div>
+          <div class="col-12"><label class="form-label" for="tel">Telefone</label><input id="tel" name="telefone" type="tel" class="form-control" placeholder="(12) 00000-0000" autocomplete="tel"></div>
+          <div class="col-12"><label class="form-label" for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="5" class="form-control" required></textarea><div class="invalid-feedback">Escreva sua mensagem.</div></div>
+          <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="col-12"><button class="btn btn-brand px-4" type="submit" id="enviar">Enviar mensagem</button></div>
+          <div class="col-12"><div id="ok" class="alert alert-ly d-none" role="status">Obrigado! Recebemos sua mensagem e vamos responder em breve.</div><div id="erro" class="alert alert-danger d-none" role="alert">Não foi possível enviar agora. Tente novamente ou fale pelo WhatsApp.</div></div>
         </form>
       </div>
       <div class="col-lg-5 info" data-aos="fade-left">
